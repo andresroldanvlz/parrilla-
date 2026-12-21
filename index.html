@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>La Parrilla - Catálogo</title>
+  <title>La Parrilla - CatÃ¡logo</title>
   <style>
     :root {
       --bg: #f8f5f0;
@@ -330,8 +330,8 @@
 <body>
 
   <header>
-    <h1>La Parrilla - Catálogo</h1>
-    <p>Abierto de 2:00 p. m. a 11:30 p. m. · Pide varias opciones y envía a WhatsApp</p>
+    <h1>La Parrilla - CatÃ¡logo</h1>
+    <p>Abierto de 2:00 p. m. a 11:30 p. m. Â· Pide varias opciones y envÃ­a a WhatsApp</p>
   </header>
 
   <div class="status-banner" id="horarioBanner">
@@ -339,12 +339,12 @@
   <div class="hero-card">
     <img
       src="https://drive.google.com/thumbnail?id=1o4pEkUoqeuJ5meFTOMonCfH3s6ZMkOb9&sz=w1200"
-      alt="La Parrilla Hamburguesería - Sabor 100% al carbón"
+      alt="La Parrilla HamburgueserÃ­a - Sabor 100% al carbÃ³n"
     />
   </div>
 </section>
 
-    Estamos fuera de horario (atención de 2:00 p. m. a 11:30 p. m., hora Colombia). Puedes armar tu pedido y consultar disponibilidad por WhatsApp.
+    Estamos fuera de horario (atenciÃ³n de 2:00 p. m. a 11:30 p. m., hora Colombia). Puedes armar tu pedido y consultar disponibilidad por WhatsApp.
   </div>
 
   <div class="filters" id="filters"></div>
@@ -352,7 +352,7 @@
 
   <div class="cart-bar" id="cartBar" onclick="openCart()">
     <div class="left" id="cartSummary">0 productos</div>
-    <div class="right" id="cartTotalBtn">Ver pedido · $0</div>
+    <div class="right" id="cartTotalBtn">Ver pedido Â· $0</div>
   </div>
 
   <div class="modal-backdrop" id="cartModal" onclick="if(event.target===this) closeCart()">
@@ -369,18 +369,18 @@
 
       <div class="field">
         <label>Tu nombre</label>
-        <input type="text" id="clienteNombre" placeholder="Ej. Andrés Roldán" />
+        <input type="text" id="clienteNombre" placeholder="Ej. AndrÃ©s RoldÃ¡n" />
       </div>
       <div class="field">
-        <label>Dirección o barrio</label>
+        <label>DirecciÃ³n o barrio</label>
         <input type="text" id="clienteDireccion" placeholder="Ej. Envigado, Calle 38..." />
       </div>
       <div class="field">
-        <label>Método de pago</label>
+        <label>MÃ©todo de pago</label>
         <select id="metodoPago">
           <option value="Efectivo">Efectivo</option>
           <option value="Nequi / Transferencia">Nequi / Transferencia</option>
-          <option value="Datáfono">Datáfono</option>
+          <option value="DatÃ¡fono">DatÃ¡fono</option>
         </select>
       </div>
       <div class="field">
@@ -398,7 +398,7 @@
     // 1. Cambia por tu WhatsApp en formato internacional (ej. 573001234567)
     const WHATSAPP_NUMBER = "573001234567";
 
-    // 2. Pega aquí la URL /exec que te dio Apps Script al implementar como Aplicación web
+    // 2. Pega aquÃ­ la URL /exec que te dio Apps Script al implementar como AplicaciÃ³n web
     const APPS_SCRIPT_URL = "";
 
     // Horario Colombia (2:00 pm a 11:30 pm)
@@ -407,11 +407,11 @@
 
     // Respaldo inicial (reemplaza ID_... por los IDs reales de Google Drive)
     let productos = [
-      { id: "HMB-01", categoria: "Hamburguesas", producto: "Clásica de la casa", precio: 24900, limite_selector: 4, max_por_orden: 4, disponible: true, estado_ui: "Disponible", imagen_url: "https://drive.google.com/thumbnail?id=ID_HMB_01&sz=w1200" },
+      { id: "HMB-01", categoria: "Hamburguesas", producto: "ClÃ¡sica de la casa", precio: 24900, limite_selector: 4, max_por_orden: 4, disponible: true, estado_ui: "Disponible", imagen_url: "https://drive.google.com/thumbnail?id=ID_HMB_01&sz=w1200" },
       { id: "HMB-02", categoria: "Hamburguesas", producto: "Doble tocineta", precio: 31900, limite_selector: 3, max_por_orden: 3, disponible: true, estado_ui: "Disponible", imagen_url: "https://drive.google.com/thumbnail?id=ID_HMB_02&sz=w1200" },
-      { id: "CMB-01", categoria: "Combos", producto: "Combo dúo", precio: 46900, limite_selector: 2, max_por_orden: 2, disponible: true, estado_ui: "Disponible", imagen_url: "https://drive.google.com/thumbnail?id=ID_CMB_01&sz=w1200" },
+      { id: "CMB-01", categoria: "Combos", producto: "Combo dÃºo", precio: 46900, limite_selector: 2, max_por_orden: 2, disponible: true, estado_ui: "Disponible", imagen_url: "https://drive.google.com/thumbnail?id=ID_CMB_01&sz=w1200" },
       { id: "CMB-02", categoria: "Combos", producto: "Caja parche x4", precio: 89900, limite_selector: 1, max_por_orden: 1, disponible: true, estado_ui: "Disponible", imagen_url: "https://drive.google.com/thumbnail?id=ID_CMB_02&sz=w1200" },
-      { id: "PAP-01", categoria: "Acompañamientos", producto: "Papas rústicas", precio: 11900, limite_selector: 4, max_por_orden: 4, disponible: true, estado_ui: "Disponible", imagen_url: "https://drive.google.com/thumbnail?id=ID_PAP_01&sz=w1200" },
+      { id: "PAP-01", categoria: "AcompaÃ±amientos", producto: "Papas rÃºsticas", precio: 11900, limite_selector: 4, max_por_orden: 4, disponible: true, estado_ui: "Disponible", imagen_url: "https://drive.google.com/thumbnail?id=ID_PAP_01&sz=w1200" },
       { id: "BEB-01", categoria: "Gaseosas", producto: "Coca-Cola 400ml", precio: 5500, limite_selector: 6, max_por_orden: 6, disponible: true, estado_ui: "Disponible", imagen_url: "https://drive.google.com/thumbnail?id=ID_BEB_01&sz=w1200" },
       { id: "BEB-02", categoria: "Gaseosas", producto: "Coca-Cola Zero 400ml", precio: 5500, limite_selector: 6, max_por_orden: 6, disponible: true, estado_ui: "Disponible", imagen_url: "https://drive.google.com/thumbnail?id=ID_BEB_02&sz=w1200" },
       { id: "BEB-03", categoria: "Gaseosas", producto: "Sprite / Quatro 400ml", precio: 5500, limite_selector: 6, max_por_orden: 6, disponible: true, estado_ui: "Disponible", imagen_url: "https://drive.google.com/thumbnail?id=ID_BEB_03&sz=w1200" }
@@ -486,7 +486,7 @@
               <span class="cat">${p.categoria}</span>
               <h3 class="title">${p.producto}</h3>
               <div class="price">${cop(p.precio)}</div>
-              <div class="limit-note">${enTope && !agotado ? `Máx. ${maxPermitido} por pedido` : ""}</div>
+              <div class="limit-note">${enTope && !agotado ? `MÃ¡x. ${maxPermitido} por pedido` : ""}</div>
               <div class="actions">${controls}</div>
             </div>
           </article>
@@ -501,7 +501,7 @@
       const nuevo = (carrito[id] || 0) + delta;
 
       if (nuevo > maxPermitido) {
-        showToast(`Máx. ${maxPermitido} por pedido para mantener la calidad`);
+        showToast(`MÃ¡x. ${maxPermitido} por pedido para mantener la calidad`);
         return;
       }
       if (nuevo <= 0) delete carrito[id];
@@ -532,14 +532,14 @@
       if (items === 0) return bar.classList.remove("show");
       bar.classList.add("show");
       document.getElementById("cartSummary").textContent = `${items} ${items === 1 ? "producto" : "productos"}`;
-      document.getElementById("cartTotalBtn").textContent = `Ver pedido · ${cop(total)}`;
+      document.getElementById("cartTotalBtn").textContent = `Ver pedido Â· ${cop(total)}`;
     }
 
     function renderCartModal() {
       const { total, detalle } = getResumen();
       const cont = document.getElementById("cartItems");
       if (!detalle.length) {
-        cont.innerHTML = `<p style="color:#6e6359;font-size:0.9rem;">Tu carrito está vacío.</p>`;
+        cont.innerHTML = `<p style="color:#6e6359;font-size:0.9rem;">Tu carrito estÃ¡ vacÃ­o.</p>`;
       } else {
         cont.innerHTML = detalle.map(d => {
           const maxPermitido = Math.min(d.limite_selector ?? d.max_por_orden, d.max_por_orden);
@@ -547,7 +547,7 @@
             <div class="cart-item">
               <div class="cart-item-info">
                 <div class="cart-item-name">${d.producto}</div>
-                <div class="cart-item-sub">${cop(d.precio)} c/u · Subtotal: ${cop(d.sub)}</div>
+                <div class="cart-item-sub">${cop(d.precio)} c/u Â· Subtotal: ${cop(d.sub)}</div>
               </div>
               <div class="qty-box" style="width:104px;">
                 <button onclick="cambiarQty('${d.id}', -1)">-</button>
@@ -595,11 +595,11 @@
 
       let msg = `Hola, quiero hacer el siguiente pedido:%0A%0A`;
       detalle.forEach(d => {
-        msg += `• ${d.qty}x ${d.producto} (${d.id}) - ${cop(d.sub)}%0A`;
+        msg += `Â• ${d.qty}x ${d.producto} (${d.id}) - ${cop(d.sub)}%0A`;
       });
       msg += `%0ATotal: ${cop(total)}%0A`;
       msg += `Nombre: ${encodeURIComponent(nombre)}%0A`;
-      msg += `Dirección: ${encodeURIComponent(direccion)}%0A`;
+      msg += `DirecciÃ³n: ${encodeURIComponent(direccion)}%0A`;
       msg += `Pago: ${encodeURIComponent(pago)}%0A`;
       if (notas) msg += `Notas: ${encodeURIComponent(notas)}%0A`;
 
