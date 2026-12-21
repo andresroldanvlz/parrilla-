@@ -39,6 +39,28 @@
     header h1 { font-size: 1.3rem; letter-spacing: 0.3px; }
     header p { font-size: 0.84rem; color: #d9cfc4; margin-top: 4px; }
 
+    .hero-banner {
+      max-width: 980px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+    }
+    .hero-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #1f1a16;
+      aspect-ratio: 16 / 7;
+      min-height: 150px;
+      max-height: 280px;
+      box-shadow: var(--shadow);
+    }
+    .hero-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     .status-banner {
       max-width: 980px;
       margin: 12px 16px 0;
@@ -303,28 +325,6 @@
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
     }
     .toast.show { display: block; }
-.hero-banner {
-  max-width: 980px;
-  margin: 14px auto 0;
-  padding: 0 16px;
-}
-.hero-card {
-  position: relative;
-  border-radius: 16px;
-  overflow: hidden;
-  background: #1f1a16;
-  aspect-ratio: 16 / 7;
-  min-height: 150px;
-  max-height: 280px;
-  box-shadow: var(--shadow);
-}
-.hero-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
   </style>
 </head>
 <body>
@@ -334,16 +334,16 @@
     <p>Abierto de 2:00 p. m. a 11:30 p. m. · Pide varias opciones y envía a WhatsApp</p>
   </header>
 
-  <div class="status-banner" id="horarioBanner">
-<section class="hero-banner">
-  <div class="hero-card">
-    <img
-      src="https://drive.google.com/thumbnail?id=1o4pEkUoqeuJ5meFTOMonCfH3s6ZMkOb9&sz=w1200"
-      alt="La Parrilla Hamburguesería - Sabor 100% al carbón"
-    />
-  </div>
-</section>
+  <section class="hero-banner">
+    <div class="hero-card">
+      <img
+        src="./assets/banner.webp"
+        alt="La Parrilla Hamburguesería - Sabor 100% al carbón"
+      />
+    </div>
+  </section>
 
+  <div class="status-banner" id="horarioBanner">
     Estamos fuera de horario (atención de 2:00 p. m. a 11:30 p. m., hora Colombia). Puedes armar tu pedido y consultar disponibilidad por WhatsApp.
   </div>
 
@@ -359,7 +359,7 @@
     <div class="modal">
       <div class="modal-header">
         <h2>Tu pedido</h2>
-        <button class="close-btn" onclick="closeCart()">?</button>
+        <button class="close-btn" onclick="closeCart()">&times;</button>
       </div>
       <div id="cartItems"></div>
       <div class="cart-total">
@@ -395,26 +395,26 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // 1. Cambia por tu WhatsApp en formato internacional (ej. 573001234567)
-    const WHATSAPP_NUMBER = "573001234567";
+    // 1. WhatsApp en formato internacional
+    const WHATSAPP_NUMBER = "573016036393";
 
-    // 2. Pega aquí la URL /exec que te dio Apps Script al implementar como Aplicación web
-    const APPS_SCRIPT_URL = "";
+    // 2. Pega aquí tu URL /exec de Google Apps Script
+    const APPS_SCRIPT_URL = "PEGAR_AQUI_TU_URL_EXEC";
 
     // Horario Colombia (2:00 pm a 11:30 pm)
     const HORA_APERTURA = 14 * 60;
     const HORA_CIERRE = 23 * 60 + 30;
 
-    // Respaldo inicial (reemplaza ID_... por los IDs reales de Google Drive)
+    // Respaldo inicial con rutas locales en ./assets/
     let productos = [
-      { id: "HMB-01", categoria: "Hamburguesas", producto: "Clásica de la casa", precio: 24900, limite_selector: 4, max_por_orden: 4, disponible: true, estado_ui: "Disponible", imagen_url: "https://drive.google.com/thumbnail?id=ID_HMB_01&sz=w1200" },
-      { id: "HMB-02", categoria: "Hamburguesas", producto: "Doble tocineta", precio: 31900, limite_selector: 3, max_por_orden: 3, disponible: true, estado_ui: "Disponible", imagen_url: "https://drive.google.com/thumbnail?id=ID_HMB_02&sz=w1200" },
-      { id: "CMB-01", categoria: "Combos", producto: "Combo dúo", precio: 46900, limite_selector: 2, max_por_orden: 2, disponible: true, estado_ui: "Disponible", imagen_url: "https://drive.google.com/thumbnail?id=ID_CMB_01&sz=w1200" },
-      { id: "CMB-02", categoria: "Combos", producto: "Caja parche x4", precio: 89900, limite_selector: 1, max_por_orden: 1, disponible: true, estado_ui: "Disponible", imagen_url: "https://drive.google.com/thumbnail?id=ID_CMB_02&sz=w1200" },
-      { id: "PAP-01", categoria: "Acompañamientos", producto: "Papas rústicas", precio: 11900, limite_selector: 4, max_por_orden: 4, disponible: true, estado_ui: "Disponible", imagen_url: "https://drive.google.com/thumbnail?id=ID_PAP_01&sz=w1200" },
-      { id: "BEB-01", categoria: "Gaseosas", producto: "Coca-Cola 400ml", precio: 5500, limite_selector: 6, max_por_orden: 6, disponible: true, estado_ui: "Disponible", imagen_url: "https://drive.google.com/thumbnail?id=ID_BEB_01&sz=w1200" },
-      { id: "BEB-02", categoria: "Gaseosas", producto: "Coca-Cola Zero 400ml", precio: 5500, limite_selector: 6, max_por_orden: 6, disponible: true, estado_ui: "Disponible", imagen_url: "https://drive.google.com/thumbnail?id=ID_BEB_02&sz=w1200" },
-      { id: "BEB-03", categoria: "Gaseosas", producto: "Sprite / Quatro 400ml", precio: 5500, limite_selector: 6, max_por_orden: 6, disponible: true, estado_ui: "Disponible", imagen_url: "https://drive.google.com/thumbnail?id=ID_BEB_03&sz=w1200" }
+      { id: "HMB-01", categoria: "Hamburguesas", producto: "Clásica de la casa", precio: 24900, limite_selector: 4, max_por_orden: 4, disponible: true, estado_ui: "Disponible", imagen_url: "./assets/HMB-01.jpg" },
+      { id: "HMB-02", categoria: "Hamburguesas", producto: "Doble tocineta", precio: 31900, limite_selector: 3, max_por_orden: 3, disponible: true, estado_ui: "Disponible", imagen_url: "./assets/HMB-02.jpg" },
+      { id: "CMB-01", categoria: "Combos", producto: "Combo dúo", precio: 46900, limite_selector: 2, max_por_orden: 2, disponible: true, estado_ui: "Disponible", imagen_url: "./assets/CMB-01.jpg" },
+      { id: "CMB-02", categoria: "Combos", producto: "Caja parche x4", precio: 89900, limite_selector: 1, max_por_orden: 1, disponible: true, estado_ui: "Disponible", imagen_url: "./assets/CMB-02.jpg" },
+      { id: "PAP-01", categoria: "Acompañamientos", producto: "Papas rústicas", precio: 11900, limite_selector: 4, max_por_orden: 4, disponible: true, estado_ui: "Disponible", imagen_url: "./assets/PAP-01.jpg" },
+      { id: "BEB-01", categoria: "Gaseosas", producto: "Coca-Cola 400ml", precio: 5500, limite_selector: 6, max_por_orden: 6, disponible: true, estado_ui: "Disponible", imagen_url: "./assets/BEB-01.jpg" },
+      { id: "BEB-02", categoria: "Gaseosas", producto: "Coca-Cola Zero 400ml", precio: 5500, limite_selector: 6, max_por_orden: 6, disponible: true, estado_ui: "Disponible", imagen_url: "./assets/BEB-02.jpg" },
+      { id: "BEB-03", categoria: "Gaseosas", producto: "Sprite / Quatro 400ml", precio: 5500, limite_selector: 6, max_por_orden: 6, disponible: true, estado_ui: "Disponible", imagen_url: "./assets/BEB-03.jpg" }
     ];
 
     let categoriaActiva = "Todas";
@@ -573,7 +573,7 @@
       const pago = document.getElementById("metodoPago").value;
       const notas = document.getElementById("notasPedido").value.trim();
 
-      if (APPS_SCRIPT_URL) {
+      if (APPS_SCRIPT_URL && !APPS_SCRIPT_URL.includes("PEGAR_AQUI")) {
         try {
           await fetch(APPS_SCRIPT_URL, {
             method: "POST",
@@ -595,7 +595,7 @@
 
       let msg = `Hola, quiero hacer el siguiente pedido:%0A%0A`;
       detalle.forEach(d => {
-        msg += ` ${d.qty}x ${d.producto} (${d.id}) - ${cop(d.sub)}%0A`;
+        msg += `• ${d.qty}x ${d.producto} (${d.id}) - ${cop(d.sub)}%0A`;
       });
       msg += `%0ATotal: ${cop(total)}%0A`;
       msg += `Nombre: ${encodeURIComponent(nombre)}%0A`;
@@ -607,7 +607,7 @@
     }
 
     async function cargarDesdeSheets() {
-      if (!APPS_SCRIPT_URL) return;
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("PEGAR_AQUI")) return;
       try {
         const res = await fetch(APPS_SCRIPT_URL);
         const data = await res.json();
@@ -628,3 +628,4 @@
   </script>
 </body>
 </html>
+
